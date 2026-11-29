@@ -177,6 +177,12 @@ a.pt-btn{text-decoration:none;display:inline-block}
 
 /* ═══ COLLECTOR TAB ═══ */
 #page-collector{background:var(--near)}
+.ps-soon{font-family:'Inconsolata',monospace;font-size:.7rem;letter-spacing:.4em;color:var(--ember);margin:-1.6rem 0 3rem}
+.ps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 2rem;max-width:760px}
+.ps-sheet{margin:0}
+.ps-sheet img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#ebe7e0;padding:10% 10%;box-sizing:border-box;box-shadow:0 22px 34px -20px rgba(0,0,0,.95);opacity:.9}
+.ps-sheet figcaption{font-family:'Inconsolata',monospace;font-size:.55rem;letter-spacing:.22em;color:var(--pale);text-align:center;margin-top:.8rem}
+@media(max-width:640px){.ps-grid{gap:1.6rem 1rem}.ps-sheet figcaption{font-size:.46rem;letter-spacing:.12em}}
 .collector-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--pale);line-height:2;max-width:600px;margin-bottom:3rem}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .ccard{background:var(--deep)}
@@ -416,10 +422,10 @@ footer span{font-family:'Inconsolata',monospace;font-size:.5rem;letter-spacing:.
 .pcard:hover{transform:translateY(-4px)}
 .pbuy{font-family:'Inconsolata',monospace;font-size:.55rem;letter-spacing:.28em;color:var(--ember);margin-top:.6rem}
 
-/* phones: keep the contact link visible when the nav collapses */
+/* phones: keep the shop and contact links visible when the nav collapses */
 @media(max-width:480px){
   .nav-links{display:flex}
-  .nav-links li:not(:last-child){display:none}
+  .nav-links li:not(:nth-last-child(-n+2)){display:none}
 }
 
 /* respect reduced-motion settings */
@@ -1924,7 +1930,7 @@ nav{background:#000;border-bottom:1px solid var(--dim)}
   <div style="margin-top:5rem;padding-top:4rem;border-top:1px solid var(--dim)">
     <p class="s-label reveal">manifold.xyz / @photon-tide</p>
     <h3 class="reveal d1" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(1.5rem,3vw,2.8rem);color:var(--ghost);margin-bottom:2.5rem;letter-spacing:.03em"><em>active collections</em></h3>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--dim);border:1px solid var(--dim)" class="reveal d2">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--dim);border:1px solid var(--dim)" class="reveal d2">
 
       <div style="background:var(--deep);padding:2rem;transition:background .3s" onmouseenter="this.style.background='#0e0e18'" onmouseleave="this.style.background='var(--deep)'">
         <div style="width:100%;aspect-ratio:1;overflow:hidden;margin-bottom:1.2rem">
@@ -2381,37 +2387,19 @@ nav{background:#000;border-bottom:1px solid var(--dim)}
 <div class="s">
   <p class="s-label reveal">on your wall</p>
   <h2 class="s-title reveal d1"><em>prints</em></h2>
-  <p class="collector-intro reveal d2">museum-quality giclée prints, made and shipped worldwide by Heartwork Gallery. four sizes, from $25 to $99.</p>
-  <div class="cgrid">
-    <a class="ccard pcard reveal" href="https://www.heartwork.gallery/products/photon-tide-ego-death-giclee-print" target="_blank">
-      <div class="cimg"><img src="https://cdn.shopify.com/s/files/1/0745/7344/7382/files/PHPHOTON02.1.png?v=1781802147&width=800" alt="Ego Death giclée print" loading="lazy"></div>
-      <div class="cinfo">
-        <p class="cartist">giclée print · heartwork gallery</p>
-        <p class="ctitle">Ego Death</p>
-        <p class="csub">9.6×12" to 35.2×44" · from $25</p>
-        <p class="pbuy">shop print →</p>
-      </div>
-    </a>
-    <a class="ccard pcard reveal" href="https://www.heartwork.gallery/products/photon-tide-a-void-in-the-sky-giclee-print" target="_blank">
-      <div class="cimg"><img src="https://cdn.shopify.com/s/files/1/0745/7344/7382/files/PHPHOTON01.1.png?v=1781801787&width=800" alt="A Void In The Sky giclée print" loading="lazy"></div>
-      <div class="cinfo">
-        <p class="cartist">giclée print · heartwork gallery</p>
-        <p class="ctitle">A Void In The Sky</p>
-        <p class="csub">9.6×12" to 35.2×44" · from $25</p>
-        <p class="pbuy">shop print →</p>
-      </div>
-    </a>
-    <a class="ccard pcard reveal" href="https://www.heartwork.gallery/products/photon-tide-paranoia-giclee-print" target="_blank">
-      <div class="cimg"><img src="https://cdn.shopify.com/s/files/1/0745/7344/7382/files/PHPHOTON03.1.png?v=1781802917&width=800" alt="Paranoia giclée print" loading="lazy"></div>
-      <div class="cinfo">
-        <p class="cartist">giclée print · heartwork gallery</p>
-        <p class="ctitle">Paranoia</p>
-        <p class="csub">8×12" to 29.3×44" · from $25</p>
-        <p class="pbuy">shop print →</p>
-      </div>
-    </a>
+  <p class="collector-intro reveal d2">giclée prints on hahnemühle cotton, printed to order and shipped worldwide. nine works to start.</p>
+  <p class="ps-soon reveal d2">opening december 1</p>
+  <div class="ps-grid reveal d3">
+      <figure class="ps-sheet"><img src="media/prints/small/entropy.jpg" alt="Entropy" loading="lazy"><figcaption>entropy</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/the-void-in-the-sky.jpg" alt="The Void In The Sky" loading="lazy"><figcaption>the void in the sky</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/synesthesia.jpg" alt="Synesthesia" loading="lazy"><figcaption>synesthesia</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/event-horizon.jpg" alt="Event Horizon" loading="lazy"><figcaption>event horizon</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/lightspeed.jpg" alt="Lightspeed" loading="lazy"><figcaption>lightspeed</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/the-night-you-left.jpg" alt="The Night You Left" loading="lazy"><figcaption>the night you left</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/a-lifetime-away.jpg" alt="A Lifetime Away" loading="lazy"><figcaption>a lifetime away</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/astral-projection.jpg" alt="Astral Projection" loading="lazy"><figcaption>astral projection</figcaption></figure>
+      <figure class="ps-sheet"><img src="media/prints/small/becoming-light.jpg" alt="Becoming, Light" loading="lazy"><figcaption>becoming, light</figcaption></figure>
   </div>
-  <a href="https://www.heartwork.gallery/collections/photon-tide" target="_blank" class="press-link" style="margin-top:2.5rem">all prints at heartwork.gallery →</a>
 </div>
 </div>
 
@@ -2462,7 +2450,7 @@ nav{background:#000;border-bottom:1px solid var(--dim)}
       <a href="https://twitter.com/photonisdead" class="clink" target="_blank"><span class="cln">X / Twitter</span><span class="cla">@photonisdead →</span></a>
       <a href="https://superrare.com/photontide" class="clink" target="_blank"><span class="cln">SuperRare</span><span class="cla">superrare.com/photontide →</span></a>
       <a href="https://networked.art/photontide/artist" class="clink" target="_blank"><span class="cln">networked.art</span><span class="cla">networked.art/photontide →</span></a>
-      <a href="https://www.heartwork.gallery/collections/photon-tide" class="clink" target="_blank"><span class="cln">Prints</span><span class="cla">heartwork.gallery →</span></a>
+      <a href="/shop" class="clink"><span class="cln">Shop</span><span class="cla">photontide.art/shop →</span></a>
       <a href="https://aotm.gallery/artist/pho/" class="clink" target="_blank"><span class="cln">AOTM Gallery</span><span class="cla">aotm.gallery/artist/pho →</span></a>
       <a href="https://manifold.xyz/@photon-tide" class="clink" target="_blank"><span class="cln">Manifold</span><span class="cla">manifold.xyz/@photon-tide →</span></a>
       <a href="https://stacks.transientlabs.xyz/photon-tide" class="clink" target="_blank"><span class="cln">Transient Labs</span><span class="cla">stacks.transientlabs.xyz →</span></a>
