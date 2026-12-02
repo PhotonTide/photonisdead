@@ -88,6 +88,7 @@ dialog.bag::backdrop{background:rgba(0,0,0,.7)}
 .line{display:grid;grid-template-columns:72px 1fr auto;gap:.9rem;align-items:start;padding:1rem 0;border-bottom:1px solid #151513}
 .line .thumb{position:relative;width:72px;aspect-ratio:1;background:var(--paper)}
 .line .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.line .thumb.art img{inset:9%;width:82%;height:82%;mix-blend-mode:normal}
 .line-name{font-size:1.15rem;font-style:italic}
 .line-opt{font-family:'Inconsolata',monospace;font-size:.68rem;letter-spacing:.16em;color:var(--pale);margin-top:.2rem}
 .qty{display:flex;align-items:center;gap:.2rem;margin-top:.6rem}
@@ -264,55 +265,15 @@ dialog.view::backdrop{background:rgba(0,0,0,.82)}
   <p>questions · <a href="mailto:photontideisdead@gmail.com">photontideisdead@gmail.com</a></p>
 </footer>
 
+<script src="/shop/catalog.js"></script>
+<script src="/shop/bag.js"></script>
 <script>
 // Each colour has its own front/back photos and its own Shopify variant per size.
 // "add to bag" collects variants here; checkout sends the whole bag to Shopify (cart permalink).
-const STORE = 'https://photontide.myshopify.com';
-// Limited editions: `edition` is how many will ever be made; `left` is what's still available.
-// Lower `left` as orders come in; at 0 the piece shows "sold out" and can't be added to the bag.
+// The items live in /shop/catalog.js (shared with /prints); the bag in /shop/bag.js.
 // false while the Shopify store is still password-locked: buttons read "opening soon", no bag
 const OPEN = true;
-const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
-const ITEMS = [
-  { name: 'photontide hoodie', price: 75, edition: 15, left: 7,
-    desc: 'A heavyweight hoodie carrying the PHOTON TIDE mark, washed and frayed so it feels like it was found rather than made. Printed on the front and the back, cut loose and thick enough for cold nights spent looking into the unknown.',
-    fit: { 'length': [70, 72, 74, 76, 78], 'chest': [66, 68, 70, 72, 74], 'shoulder': [63, 65, 67, 69, 71], 'sleeve': [53.5, 54.5, 55.5, 56.5, 57.5] },
-    note: '360 gsm washed fleece · loose fit · printed front and back · allow 3–4 weeks for delivery',
-    worn: ['hoodie-worn-3', 'hoodie-worn-2', 'hoodie-worn-1', 'hoodie-worn-4', 'hoodie-worn-5'],
-    colors: {
-      'Black':       { img: ['hoodie-1', 'hoodie-2'], v: [52443222475047, 52443222507815, 52443222540583, 52443222573351, 52443222606119] },
-      'Medium Gray': { img: ['hoodie-3', 'hoodie-4'], v: [52443222311207, 52443222343975, 52443222376743, 52443222409511, 52443222442279] },
-    } },
-  { name: 'photonisdead spiral zip up', price: 75, edition: 15, left: 10,
-    desc: 'A boxy fleece-lined zip up with PHOTONISDEAD across the chest, split by a full-length zipper that runs from hem to hood. On the back, a figure walks into the spiral. Cropped, oversized and warm, made for nights spent somewhere between here and the unknown.',
-    fit: { 'length': [61, 63, 65, 66.5, 68], 'chest': [71, 73.5, 76, 78.5, 81], 'shoulder': [69.5, 72, 74.5, 77, 79.5], 'sleeve': [53, 55, 56, 58, 59] },
-    note: 'boxy fleece-lined full zip · spiral on the back · allow 3–4 weeks for delivery',
-    colors: {
-      'Black': { img: ['zip-1', 'zip-2'], v: [52453785076007, 52453785108775, 52453785141543, 52453785174311, 52453785207079] },
-    } },
-  { name: 'photontide crewneck', price: 50, edition: 15, left: 13,
-    desc: 'A washed crewneck with the lone figure standing at the center of a spiral of light. Heavyweight knit cotton with a worn-in vintage wash, cut boxy and loose with raglan sleeves and ribbed collar and cuffs.',
-    fit: { 'length': [62, 64, 66, 68, 70], 'chest': [56, 58, 60, 62, 64], 'sleeve': [74, 76, 78, 80, 82] },
-    note: 'heavyweight washed crewneck · raglan sleeves · allow 3–4 weeks for delivery',
-    colors: {
-      'Black': { img: ['crewneck-1', 'crewneck-2'], v: [52443223228711, 52443223261479, 52443223294247, 52443223327015, 52443223359783] },
-      'Gray':  { img: ['crewneck-3', 'crewneck-4'], v: [52443223064871, 52443223097639, 52443223130407, 52443223163175, 52443223195943] },
-    } },
-  { name: 'photontide shirt', price: 38, edition: 12, left: 7,
-    desc: 'A snow-washed tee with raw, torn hems and the lone figure standing at the center of a spiral of light. Soft 270 gsm cotton with a faded wash and a loose, drop-shoulder fit, made to look like it has already lived a life.',
-    fit: { 'length': [68, 70, 72, 74, 76], 'chest': [57.5, 58, 62, 64, 66], 'shoulder': [56, 57, 59, 60, 62], 'sleeve': [21, 21.5, 22, 22.5, 23] },
-    note: 'snow-washed raw-hem cotton tee · loose fit · printed front · allow 3–4 weeks for delivery',
-    colors: {
-      'Black': { img: ['shirt-1', 'shirt-2'], v: [52443223589159, 52443223621927, 52443223654695, 52443223687463, 52443223720231] },
-    } },
-  { name: 'photontide spiral tee', price: 38, edition: 15, left: 3, sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
-    desc: 'An oversized snow-washed tee with photontide across the chest above the lone figure in a spiral of light. On the back, a figure walks into the vortex. Heavy 250 gsm cotton with a faded vintage wash, cut wide with dropped shoulders.',
-    fit: { 'length': [70, 72, 74, 76, 78, 79], 'chest': [56, 58, 60, 62, 64, 67], 'shoulder': [53, 55, 57, 59, 61, 63], 'sleeve': [20.8, 21.5, 22.2, 22.9, 23.6, 23.6] },
-    note: 'oversized snow-washed 250 gsm cotton · spiral on the back · allow 3–4 weeks for delivery',
-    colors: {
-      'Black': { img: ['tee-1', 'tee-2'], v: [52443348664615, 52443348697383, 52443348730151, 52443348762919, 52443348795687, 52443348828455] },
-    } },
-];
+const ITEMS = MERCH;
 
 const src = n => '/media/shop/' + n + '.jpg';
 const leftText = item => item.left > 0 ? `${item.left} left` : 'sold out';
@@ -447,81 +408,8 @@ shots.addEventListener('scroll', () => {
   view.querySelectorAll('.dots span').forEach((d, k) => d.classList.toggle('on', k === i));
 }, { passive: true });
 
-// ── the bag: kept in this browser only; checkout hands every line to Shopify in one go
-var bag;   // [{ v: variant id, q: quantity }] (var so the cards above can add before this runs)
-// how many of a piece (all colours and sizes together) are already in the bag
-function inBag(item){ return bag.reduce((n, l) => n + (VARIANTS.get(l.v).item === item ? l.q : 0), 0); }
-function bagAdd(v){
-  const item = VARIANTS.get(v).item;
-  if (inBag(item) >= item.left) return false;   // no more than are left
-  const line = bag.find(l => l.v === v);
-  if (line) { if (line.q >= MAX_Q) return false; line.q++; } else bag.push({ v, q: 1 });
-  bagSave(); bagPaint();
-  const btn = $('bag-btn'); btn.classList.add('bump'); setTimeout(() => btn.classList.remove('bump'), 700);
-  return true;
-}
-const MAX_Q = 10, BAG_KEY = 'pt-bag', OUT_KEY = 'pt-bag-out';
-const VARIANTS = new Map();   // variant id -> what it is, for the bag lines
-ITEMS.forEach(item => {
-  const sizes = item.sizes || SIZES;
-  Object.entries(item.colors).forEach(([color, c]) => c.v.forEach((v, i) =>
-    VARIANTS.set(v, { item, name: item.name, color, size: sizes[i], price: item.price, img: c.img[0] })));
-});
-const bagEl = $('bag'), bagList = $('bag-list');
-function bagSave(){ try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (e) {} }
-function bagLoad(){
-  try {
-    // someone who went to checkout more than an hour ago has most likely paid: start them fresh
-    const out = +localStorage.getItem(OUT_KEY);
-    if (out && Date.now() - out > 36e5) { localStorage.removeItem(BAG_KEY); localStorage.removeItem(OUT_KEY); }
-    const saved = JSON.parse(localStorage.getItem(BAG_KEY) || '[]');
-    if (!Array.isArray(saved)) return [];
-    // keep only what's still available: drop sold-out pieces and trim to what's left
-    const room = new Map(ITEMS.map(it => [it, Math.max(0, it.left)]));
-    return saved.filter(l => VARIANTS.has(l.v) && l.q > 0).map(l => {
-      const it = VARIANTS.get(l.v).item, q = Math.min(MAX_Q, Math.floor(l.q), room.get(it));
-      room.set(it, room.get(it) - q);
-      return { v: l.v, q };
-    }).filter(l => l.q > 0);
-  } catch (e) { return []; }
-}
-function bagPaint(){
-  const count = bag.reduce((n, l) => n + l.q, 0);
-  $('bag-count').textContent = count;
-  $('bag-btn').classList.toggle('full', count > 0);
-  $('bag-btn').setAttribute('aria-label', `bag, ${count} item${count === 1 ? '' : 's'}`);
-  $('bag-empty').hidden = count > 0;
-  $('bag-foot').hidden = count === 0;
-  bagList.innerHTML = bag.map((l, i) => {
-    const p = VARIANTS.get(l.v);
-    return `<li class="line" data-i="${i}">
-      <div class="thumb"><img src="${src(p.img)}" alt=""></div>
-      <div><p class="line-name">${p.name}</p><p class="line-opt">${p.color.toLowerCase()} · ${p.size}</p>
-        <div class="qty"><button type="button" data-q="-1" aria-label="one fewer"${l.q <= 1 ? ' disabled' : ''}>−</button><span aria-label="quantity">${l.q}</span><button type="button" data-q="1" aria-label="one more"${l.q >= MAX_Q || inBag(p.item) >= p.item.left ? ' disabled' : ''}>+</button></div></div>
-      <div class="line-r">$${p.price * l.q}<button type="button" class="remove" data-rm>remove</button></div>
-    </li>`;
-  }).join('');
-  $('bag-sub').textContent = '$' + bag.reduce((n, l) => n + VARIANTS.get(l.v).price * l.q, 0);
-  $('bag-checkout').href = `${STORE}/cart/${bag.map(l => `${l.v}:${l.q}`).join(',')}`;
-}
-bagList.addEventListener('click', e => {
-  const b = e.target.closest('button'), li = e.target.closest('.line'); if (!b || !li) return;
-  const line = bag[+li.dataset.i];
-  if ('rm' in b.dataset) bag.splice(+li.dataset.i, 1);
-  else if (b.dataset.q) {
-    const it = VARIANTS.get(line.v).item;
-    if (+b.dataset.q < 0) line.q = Math.max(1, line.q - 1);
-    else if (line.q < MAX_Q && inBag(it) < it.left) line.q++;
-  }
-  bagSave(); bagPaint();
-  if (!bag.length) $('bag-close').focus();
-});
-$('bag-btn').addEventListener('click', () => bagEl.showModal());
-$('bag-close').addEventListener('click', () => bagEl.close());
-bagEl.addEventListener('click', e => { if (e.target === bagEl) bagEl.close(); });
-$('bag-checkout').addEventListener('click', () => { try { localStorage.setItem(OUT_KEY, Date.now()); } catch (e) {} });
-bag = bagLoad();
-if (OPEN) { $('bag-btn').hidden = false; bagPaint(); }
+// ── the bag (shared with /prints)
+initBag(OPEN);
 
 // ── "notify me": the shop's own sign-up list, kept apart from the art drop alerts
 (function(){
