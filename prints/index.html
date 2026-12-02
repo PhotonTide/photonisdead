@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>prints — photon tide</title>
+<meta name="description" content="Works on paper by Photon Tide. Giclée prints on Hahnemühle cotton, printed to order and shipped worldwide.">
+<link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="photon tide">
+<meta property="og:title" content="prints — photon tide">
+<meta property="og:description" content="Giclée prints on Hahnemühle cotton. Printed to order, shipped worldwide.">
+<meta property="og:url" content="https://photontide.art/prints">
+<meta property="og:image" content="https://photontide.art/media/prints/event-horizon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@photonisdead">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inconsolata:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#000;--deep:#0e0e14;
+  --ember:#c4873a;--ghost:#d4cfc8;--pale:#a8a29b;--dim:#1e1d1b;
+  --paper:#ebe7e0;--paper-edge:#d9d3c9;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--ghost);font-family:'Cormorant Garamond',serif;font-weight:300;overflow-x:clip;min-height:100vh}
+a{color:inherit}
+button{font:inherit}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw 1.6rem;background:linear-gradient(to bottom,#000 60%,rgba(0,0,0,0))}
+.back{font-family:'Inconsolata',monospace;font-size:.8rem;letter-spacing:.2em;color:var(--pale);text-decoration:none}
+.back:hover,.back:focus-visible{color:var(--ghost)}
+.top-r{display:flex;align-items:center;gap:1.4rem}
+.topbar .mark{font-style:italic;font-weight:600;letter-spacing:.15em;color:var(--pale);font-size:1rem}
+.toplink{font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.2em;color:var(--pale);text-decoration:none;border-bottom:1px solid #3a3835}
+.toplink:hover{color:var(--ghost)}
+
+header{padding:9rem 5vw 4rem;text-align:center}
+h1{font-weight:300;font-style:italic;font-size:clamp(3rem,8vw,5.6rem);letter-spacing:.02em;line-height:1}
+.lede{font-family:'Inconsolata',monospace;font-size:.78rem;letter-spacing:.24em;color:var(--pale);margin-top:1.4rem;text-wrap:balance}
+.lede.soon{color:var(--ember);margin-top:.7rem}
+
+/* the prints: each work on its sheet of paper, the way it will arrive */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4rem 2.4rem;padding:0 5vw 6rem;max-width:1320px;margin:0 auto;align-items:start}
+.work{display:flex;flex-direction:column}
+.sheet{position:relative;display:block;width:100%;aspect-ratio:4/5;background:var(--paper);padding:0;cursor:zoom-in;border:0;overflow:hidden;
+  box-shadow:0 1px 0 var(--paper-edge) inset,0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.sheet img{position:absolute;left:10%;right:10%;top:8%;bottom:8%;width:80%;height:84%;object-fit:contain}
+.sheet::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%)}
+@media (hover:hover){.sheet:hover{transform:translateY(-6px);box-shadow:0 1px 0 var(--paper-edge) inset,0 44px 80px -34px rgba(0,0,0,.95)}}
+.sheet:focus-visible{outline:1px solid var(--ember);outline-offset:6px}
+
+.info{padding-top:1.3rem;display:flex;flex-direction:column}
+.name{font-size:1.6rem;font-weight:400;font-style:italic;letter-spacing:.02em;line-height:1.1}
+.kind{font-family:'Inconsolata',monospace;font-size:.68rem;letter-spacing:.2em;color:var(--pale);margin-top:.5rem}
+.price{font-family:'Inconsolata',monospace;font-size:.85rem;letter-spacing:.18em;color:var(--ember);margin-top:.9rem;min-height:1.2em}
+.price .cm{color:var(--pale);margin-left:.6rem;font-size:.72rem}
+
+.opts{margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.lbl{font-family:'Inconsolata',monospace;font-size:.66rem;letter-spacing:.22em;color:var(--pale);width:100%;margin-bottom:.15rem}
+.chip{font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.08em;color:var(--ghost);background:none;border:1px solid #3a3835;padding:.5rem .65rem;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.chip:hover{border-color:#6d6964}
+.chip[aria-pressed="true"]{border-color:var(--ember);color:#fff;background:rgba(196,135,58,.12)}
+.chip:focus-visible,.buy:focus-visible{outline:1px solid var(--ember);outline-offset:2px}
+
+.buy{display:block;width:100%;margin-top:1.3rem;text-align:center;font-family:'Inconsolata',monospace;font-size:.8rem;letter-spacing:.3em;padding:.95rem 1rem;text-decoration:none;color:#000;background:var(--ember);border:1px solid var(--ember);cursor:pointer;transition:background .3s}
+.buy:hover{background:#d89a4c}
+.buy:disabled,.buy[aria-disabled="true"]{background:none;color:var(--pale);border:1px solid #3a3835;pointer-events:none}
+
+/* the paper, once for all of them */
+.paper{max-width:860px;margin:0 auto 6rem;padding:3rem 6vw 0;border-top:1px solid var(--dim);display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:left}
+.paper h3{font-family:'Inconsolata',monospace;font-weight:400;font-size:.7rem;letter-spacing:.24em;color:var(--ember);margin-bottom:.7rem}
+.paper p{font-size:1.08rem;line-height:1.55;color:#cfc9c1}
+
+/* the bag */
+.bag-btn{font-family:'Inconsolata',monospace;font-size:.8rem;letter-spacing:.2em;color:var(--pale);background:none;border:1px solid #3a3835;padding:.45rem .8rem;cursor:pointer;transition:border-color .3s,color .3s}
+.bag-btn:hover,.bag-btn.full{color:var(--ghost)}
+.bag-btn.full{border-color:var(--ember)}
+.bag-btn.bump{color:#fff;background:rgba(196,135,58,.18)}
+.bag-btn:focus-visible{outline:1px solid var(--ember);outline-offset:2px}
+dialog.bag{margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;padding:0;border:0;border-left:1px solid #2a2826;background:#060608;color:var(--ghost)}
+dialog.bag::backdrop{background:rgba(0,0,0,.7)}
+.bag-in{display:flex;flex-direction:column;height:100%;padding:1.4rem 1.6rem}
+.bag-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--dim);padding-bottom:1rem}
+.bag-head h2{font-weight:300;font-style:italic;font-size:1.8rem}
+.bag-close{font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.22em;color:var(--pale);background:none;border:0;padding:.4rem;cursor:pointer}
+.bag-close:hover{color:var(--ghost)}
+.bag-list{list-style:none;flex:1;overflow-y:auto;padding:.4rem 0}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:.9rem;align-items:start;padding:1rem 0;border-bottom:1px solid #151513}
+.line .thumb{position:relative;width:72px;aspect-ratio:1;background:var(--paper)}
+.line .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.line .thumb.art img{inset:9%;width:82%;height:82%;mix-blend-mode:normal}
+.line-name{font-size:1.15rem;font-style:italic}
+.line-opt{font-family:'Inconsolata',monospace;font-size:.68rem;letter-spacing:.16em;color:var(--pale);margin-top:.2rem}
+.qty{display:flex;align-items:center;gap:.2rem;margin-top:.6rem}
+.qty button{font-family:'Inconsolata',monospace;font-size:.8rem;color:var(--ghost);background:none;border:1px solid #3a3835;width:1.9rem;height:1.9rem;cursor:pointer}
+.qty button:hover{border-color:#6d6964}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty span{font-family:'Inconsolata',monospace;font-size:.8rem;min-width:1.8rem;text-align:center}
+.line-r{text-align:right;font-family:'Inconsolata',monospace;font-size:.8rem;letter-spacing:.1em;color:var(--ember)}
+.remove{display:block;margin:.7rem 0 0 auto;font-family:'Inconsolata',monospace;font-size:.64rem;letter-spacing:.16em;color:var(--pale);background:none;border:0;border-bottom:1px solid #3a3835;padding:0;cursor:pointer}
+.remove:hover{color:var(--ghost)}
+.bag-empty{font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.18em;color:var(--pale);padding:2.4rem 0;text-align:center}
+.bag-foot{border-top:1px solid var(--dim);padding-top:1.1rem}
+.bag-sub{display:flex;justify-content:space-between;font-family:'Inconsolata',monospace;font-size:.85rem;letter-spacing:.18em}
+.bag-sub span:last-child{color:var(--ember)}
+.note{font-family:'Inconsolata',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--pale);line-height:1.6;margin-top:.5rem}
+.bag-foot .buy{margin-top:1rem}
+.bag-in :focus-visible{outline:1px solid var(--ember);outline-offset:2px}
+
+/* up close */
+dialog.view{margin:auto;width:min(1240px,95vw);max-height:94vh;padding:0;border:1px solid #2a2826;background:#060608;color:var(--ghost);overflow:auto}
+dialog.view::backdrop{background:rgba(0,0,0,.86)}
+.view-close{position:sticky;top:0;display:block;margin:0 0 -2.6rem auto;font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.22em;color:var(--pale);background:#060608;border:0;padding:.7rem;cursor:pointer;z-index:2}
+.view-close:hover{color:var(--ghost)}
+.view-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding:2.4rem;align-items:start}
+.view-sheet{background:var(--paper);padding:5%;box-shadow:0 1px 0 var(--paper-edge) inset;width:fit-content;max-width:100%;margin:0 auto}
+.view-sheet img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(94vh - 10rem);background:#111}
+.view-info .name{font-size:2.4rem}
+.view-info .opts{margin-top:1.4rem}
+
+/* how big it is: every size of this work, outlined to scale */
+.scale{margin-top:1.6rem;border-top:1px solid var(--dim);padding-top:1.2rem}
+.scale h3{font-family:'Inconsolata',monospace;font-weight:400;font-size:.68rem;letter-spacing:.24em;color:var(--pale);margin-bottom:.9rem}
+.scale svg{display:block;width:100%;max-width:340px;height:auto;overflow:visible}
+.scale rect{fill:none;stroke:#3a3835;stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .3s,fill .3s}
+.scale rect.on{stroke:var(--ember);fill:rgba(196,135,58,.08)}
+.scale text{font-family:'Inconsolata',monospace;font-size:10px;letter-spacing:.08em;fill:var(--pale)}
+.scale text.on{fill:var(--ember)}
+.scale .ref{stroke:#55504a;stroke-dasharray:3 3}
+.scale-note{font-family:'Inconsolata',monospace;font-size:.64rem;letter-spacing:.12em;color:var(--pale);margin-top:.6rem;line-height:1.6}
+.view-details{margin-top:1.6rem;border-top:1px solid var(--dim);padding-top:1.2rem;font-family:'Inconsolata',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--pale);line-height:1.9;list-style:none}
+.view-details li::before{content:'· ';color:var(--ember)}
+
+footer{border-top:1px solid var(--dim);padding:2.4rem 5vw 3rem;text-align:center;font-family:'Inconsolata',monospace;font-size:.7rem;letter-spacing:.16em;color:var(--pale);line-height:2.1}
+footer a{color:var(--pale);text-decoration:none;border-bottom:1px solid #3a3835}
+footer a:hover{color:var(--ghost)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .grid{gap:3.6rem 2rem;padding:0 5vw 5rem}
+  .view-in{grid-template-columns:1fr;padding:1.4rem;gap:1.8rem}
+  .paper{grid-template-columns:1fr;gap:1.6rem}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr;gap:3.6rem;padding:0 16px 4rem}
+  header{padding:7.5rem 16px 2.8rem}
+  .topbar{padding:1rem 16px 1.4rem}
+  .top-r{gap:1rem}
+  .toplink{display:none}
+  .lede{font-size:.7rem;letter-spacing:.18em}
+  .paper{padding:2.4rem 16px 0;margin-bottom:4rem}
+  dialog.view{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border:0}
+  .view-info .name{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){.sheet,.reveal{transition:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="/">← photon tide</a>
+  <div class="top-r">
+    <a class="toplink" href="/shop">shop</a>
+    <span class="mark">prints</span>
+    <button type="button" class="bag-btn" id="bag-btn" aria-haspopup="dialog" hidden>bag · <span id="bag-count">0</span></button>
+  </div>
+</div>
+
+<header>
+  <h1>works on paper</h1>
+  <p class="lede">giclée prints on hahnemühle cotton · printed to order · shipped worldwide</p>
+  <p class="lede soon" id="soon" hidden>opening soon</p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<section class="paper" aria-label="about the prints">
+  <div><h3>the paper</h3><p>Hahnemühle German Etching: a heavy 310 gsm cotton sheet with a soft, velvety texture and a warm natural white that holds deep blacks and fine grain.</p></div>
+  <div><h3>the print</h3><p>Archival giclée, printed only when you order it, so every print is made fresh for you. Sold unframed, ready for the frame you choose.</p></div>
+  <div><h3>the journey</h3><p>Shipped rolled in a sturdy tube from the print lab closest to you. Usually with you in one to two weeks, tracked the whole way.</p></div>
+</section>
+
+<dialog class="view" id="view" aria-labelledby="view-name">
+  <button type="button" class="view-close" id="view-close">close ✕</button>
+  <div class="view-in">
+    <div class="view-sheet"><img id="view-img" alt=""></div>
+    <div class="view-info">
+      <h2 class="name" id="view-name"></h2>
+      <p class="kind">giclée print · hahnemühle german etching 310 gsm</p>
+      <p class="price" id="view-price"></p>
+      <div class="opts" id="view-opts"></div>
+      <button type="button" class="buy" id="view-buy" disabled></button>
+      <section class="scale" aria-labelledby="scale-title">
+        <h3 id="scale-title">to scale</h3>
+        <svg id="scale-svg" role="img" aria-label="the sizes of this print drawn to scale"></svg>
+        <p class="scale-note">dashed outline · a sheet of letter paper (8.5×11″) for comparison</p>
+      </section>
+      <ul class="view-details">
+        <li>open edition, printed to order</li>
+        <li>sold unframed, with a small white border</li>
+        <li>shipped rolled in a tube · usually 1–2 weeks</li>
+        <li>shipping $15 in the US · $25 worldwide, once per order</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="bag" id="bag" aria-labelledby="bag-title">
+  <div class="bag-in">
+    <div class="bag-head"><h2 id="bag-title">your bag</h2><button type="button" class="bag-close" id="bag-close">close ✕</button></div>
+    <ul class="bag-list" id="bag-list"></ul>
+    <p class="bag-empty" id="bag-empty">your bag is empty</p>
+    <div class="bag-foot" id="bag-foot">
+      <div class="bag-sub"><span>subtotal</span><span id="bag-sub"></span></div>
+      <p class="note">shipping and tax are added at checkout · to change anything, do it here before you check out</p>
+      <a class="buy" id="bag-checkout">checkout →</a>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <p>prints usually arrive in 1–2 weeks · shipping $15 in the US, $25 worldwide, once per order</p>
+  <p>no returns, except misprints or damage in transit · <a href="https://photontide.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">refund policy</a> · <a href="https://photontide.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">shipping policy</a> · <a href="https://photontide.myshopify.com/policies/terms-of-service" target="_blank" rel="noopener">terms of service</a></p>
+  <p>questions · <a href="mailto:photontideisdead@gmail.com">photontideisdead@gmail.com</a></p>
+</footer>
+
+<script src="/shop/catalog.js"></script>
+<script src="/shop/bag.js"></script>
+<script>
+// The prints live in /shop/catalog.js (PRINTS); the bag is shared with /shop.
+// false until the prints are switched on in Shopify: buttons read "opening soon", no bag
+const OPEN = true;
+const $ = id => document.getElementById(id);
+const full = p => '/media/prints/' + p.slug + '.jpg';
+const thumb = p => '/media/prints/thumbs/' + p.slug + '.jpg';
+if (!OPEN) $('soon').hidden = false;
+
+const sizesHTML = p => `<div class="row" role="group" aria-label="size"><span class="lbl">size</span>${
+  p.sizes.map((s, i) => `<button type="button" class="chip" data-i="${i}">${sizeLabel(s)}</button>`).join('')}</div>`;
+const fromPrice = p => Math.min(...p.sizes.map(s => s.price));
+function paint(scope, p, state, buy){
+  scope.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === state.i));
+  const s = p.sizes[state.i];
+  scope.querySelector('.price').innerHTML = s ? `$${s.price}<span class="cm">${sizeLabel(s)} · ${sizeCm(s)}</span>` : `from $${fromPrice(p)}`;
+  clearTimeout(buy._t);
+  buy.disabled = !(OPEN && s);
+  buy.textContent = !OPEN ? 'opening soon' : s ? `add to bag · ${sizeLabel(s)}` : 'choose a size';
+}
+function addFrom(p, state, buy){
+  const s = p.sizes[state.i]; if (!OPEN || !s) return;
+  const added = bagAdd(s.v);
+  buy.textContent = added ? 'added to bag ✓' : 'that’s the most for one order';
+  clearTimeout(buy._t);
+  buy._t = setTimeout(() => { buy.textContent = `add to bag · ${sizeLabel(s)}`; }, 1600);
+}
+
+// ── the grid
+const cards = PRINTS.map((p, idx) => {
+  const state = { i: -1 };
+  const el = document.createElement('article');
+  el.className = 'work reveal';
+  el.innerHTML = `
+    <button type="button" class="sheet" aria-label="view ${p.name} up close"><img src="${thumb(p)}" alt="${p.name}, giclée print" loading="lazy" decoding="async"></button>
+    <div class="info">
+      <h2 class="name"></h2>
+      <p class="kind">giclée print · ${p.sizes.length} sizes</p>
+      <p class="price"></p>
+      <div class="opts">${sizesHTML(p)}</div>
+      <button type="button" class="buy" disabled>choose a size</button>
+    </div>`;
+  el.querySelector('.name').textContent = p.name;
+  const buy = el.querySelector('.buy');
+  const render = () => paint(el, p, state, buy);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('sheet')) { openView(idx); return; }
+    if (b === buy) { addFrom(p, state, buy); return; }
+    if (b.dataset.i != null) { state.i = +b.dataset.i; render(); }
+  });
+  render();
+  $('grid').appendChild(el);
+  return { p, state, render };
+});
+
+// fade the works in as they come into view
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+// ── up close
+const view = $('view');
+let current = null;
+function openView(idx){
+  current = cards[idx];
+  const { p } = current;
+  $('view-img').src = full(p);
+  $('view-img').alt = `${p.name}, giclée print`;
+  $('view-name').textContent = p.name;
+  $('view-opts').innerHTML = sizesHTML(p);
+  renderView();
+  view.showModal();
+  view.scrollTop = 0;
+}
+function renderView(){
+  const { p, state } = current;
+  paint(view, p, state, $('view-buy'));
+  drawScale(p, state.i);
+}
+// every size of the work, nested from the bottom-left corner, with letter paper dashed for scale
+function drawScale(p, sel){
+  const big = p.sizes[p.sizes.length - 1], W = 220, k = W / Math.max(big.w, 8.5), H = Math.max(big.h, 11) * k;
+  const pad = 2, svg = $('scale-svg');
+  svg.setAttribute('viewBox', `0 0 ${W + 120} ${H + pad * 2}`);
+  const rect = (w, h, cls) => `<rect class="${cls}" x="${pad}" y="${pad + H - h * k}" width="${w * k}" height="${h * k}"/>`;
+  svg.innerHTML = rect(8.5, 11, 'ref')
+    + p.sizes.map((s, i) => rect(s.w, s.h, i === sel ? 'on' : '')).join('')
+    + p.sizes.map((s, i) => `<text class="${i === sel ? 'on' : ''}" x="${pad + s.w * k + 8}" y="${pad + H - s.h * k + 10}">${sizeLabel(s)}</text>`).join('');
+}
+view.addEventListener('click', e => {
+  if (e.target === view) { view.close(); return; }
+  const b = e.target.closest('button'); if (!b || !current) return;
+  if (b.id === 'view-buy') { addFrom(current.p, current.state, b); return; }
+  if (b.dataset.i != null) { current.state.i = +b.dataset.i; renderView(); }
+});
+$('view-close').addEventListener('click', () => view.close());
+view.addEventListener('close', () => { if (current) current.render(); });
+
+// ── the bag (shared with /shop)
+initBag(OPEN);
+</script>
+</body>
+</html>
