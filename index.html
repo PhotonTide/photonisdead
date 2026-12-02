@@ -858,6 +858,17 @@ nav{background:#000;border-bottom:1px solid var(--dim)}
   <div class="sanct-entry reveal d2"><button type="button" onclick="openSanctum()">✦ &nbsp;enter the sanctum&nbsp; ✦</button><span>every work, alone, by candlelight</span></div>
 
   <div class="wgrid" id="wgrid">
+<div data-ed-card="totality" class="wcard" data-s="available" data-p="transient">
+      <a href="https://www.transient.xyz/mint/totalecliplse" target="_blank" style="text-decoration:none"><div class="wimg" style="position:relative">
+        <img src="media/thumbs/totality.jpg" data-full="media/totality.jpg" alt="Totality" loading="lazy">
+        <span class="wpill available" data-drop="2026-12-04T15:00:00Z" style="position:absolute;top:.6rem;left:.6rem">dec 4 · 7am pst</span>
+        <span class="wplat" style="position:absolute;top:.6rem;right:.6rem;background:#7e6aa018;border:1px solid #7e6aa040;color:#7e6aa0">Transient Labs</span>
+        <div style="position:absolute;bottom:.6rem;right:.6rem;font-family:'Inconsolata',monospace;font-size:.45rem;letter-spacing:.2em;color:rgba(196,135,58,.8);background:rgba(0,0,0,.6);padding:.2rem .5rem">insula gallery · rome</div>
+      </div>
+      <div class="winfo"><p class="wtitle">Totality</p><p class="wsub">2026 · Insula Gallery, Rome · edition of 10 · 0.0555 Ξ · <span data-ed="totality">0 / 10 minted</span></p><p class="wprice">Transient Labs</p></div></a>
+      <a class="wcollect" href="https://www.transient.xyz/mint/totalecliplse" target="_blank" rel="noopener" data-drop-link>mint dec 4 →</a>
+    </div>
+
 <div data-ed-card="void" class="wcard" data-s="available" data-p="transient">
       <a href="https://www.transient.xyz/mint/theres-a-void-within-me" target="_blank" style="text-decoration:none"><div class="wimg" style="position:relative">
         <img src="media/thumbs/theres-a-void-within-me.jpg" data-full="media/theres-a-void-within-me.jpg" alt="Theres A Void Within Me" loading="lazy">
@@ -4392,6 +4403,22 @@ document.addEventListener('DOMContentLoaded', function(){   // the gallery marku
 })();
 </script>
 <script>
+/* ═══ UPCOMING DROPS: the pill shows the date until the sale opens, then "minting" ═══ */
+(function(){
+  const els = document.querySelectorAll('[data-drop]'); if (!els.length) return;
+  function tick(){
+    let waiting = false;
+    els.forEach(el => {
+      if (Date.now() >= Date.parse(el.dataset.drop)) {
+        if (el.textContent !== 'minting' && el.classList.contains('available')) el.textContent = 'minting';
+        const link = el.closest('.wcard')?.querySelector('[data-drop-link]'); if (link) link.textContent = 'collect →';
+      } else waiting = true;
+    });
+    if (waiting) setTimeout(tick, 30000);
+  }
+  tick();
+})();
+
 /* ═══ LIVE MINT COUNTS: read from the chain, so "x / y minted" stays true by itself ═══ */
 (function(){
   fetch('/api/editions').then(r => r.ok ? r.json() : {}).then(eds => {

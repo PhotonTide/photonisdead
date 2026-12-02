@@ -9,6 +9,8 @@ const EDITIONS = {
   // Theres A Void Within Me — w/ Rich Caldwell (Transient "Pho Editions Collabs", token 1)
   // public sale opened Oct 15 2026 for 30 days
   void: { transient: 'https://www.transient.xyz/mint/theres-a-void-within-me', max: 10, ends: '2026-11-15T00:00:00Z' },
+  // Totality — Transient "Photon Tide Editions (TL)", Insula Gallery Rome; public sale opens Dec 4 2026 7am PST, 10 at 0.0555 ETH
+  totality: { transient: 'https://www.transient.xyz/mint/totalecliplse', max: 10 },
   // Me and My Shadow — Manifold "Glitch Mania", token 7
   shadow: { contract: '0xc7e25480d8dad4dd5be9ee4e47d0ac9c6d6f2483', id: 7n, max: 15 },
   // When All I Had Was Stars — 8NAP
