@@ -87,10 +87,6 @@ const PRINTS = [
       { w: 8,  h: 10, price: 35, v: 52692155400487 },
       { w: 12, h: 15, price: 60, v: 52692155433255 },
       { w: 16, h: 20, price: 95, v: 52692155466023 } ] },
-  { slug: 'dissociation', name: 'Dissociation', sizes: [
-      { w: 8,  h: 10, price: 35, v: 53385520054567 },
-      { w: 12, h: 15, price: 60, v: 53385520087335 },
-      { w: 16, h: 20, price: 95, v: 53385520120103 } ] },
 ];
 const sizeLabel = s => `${s.w}×${s.h}″`;
 const sizeCm = s => `${Math.round(s.w * 2.54)}×${Math.round(s.h * 2.54)} cm`;
