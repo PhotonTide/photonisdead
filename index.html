@@ -422,10 +422,10 @@ footer span{font-family:'Inconsolata',monospace;font-size:.5rem;letter-spacing:.
 .pcard:hover{transform:translateY(-4px)}
 .pbuy{font-family:'Inconsolata',monospace;font-size:.55rem;letter-spacing:.28em;color:var(--ember);margin-top:.6rem}
 
-/* phones: keep the shop and contact links visible when the nav collapses */
+/* phones: keep the prints, shop and contact links visible when the nav collapses */
 @media(max-width:480px){
   .nav-links{display:flex}
-  .nav-links li:not(:nth-last-child(-n+2)){display:none}
+  .nav-links li:not(:nth-last-child(-n+3)){display:none}
 }
 
 /* respect reduced-motion settings */
@@ -798,8 +798,8 @@ nav{background:#000;border-bottom:1px solid var(--dim)}
     <li><button class="tab-nav-btn" onclick="showPage('press')">press</button></li>
     <li><button class="tab-nav-btn" onclick="showPage('exh')">exhibitions</button></li>
     <li><button class="tab-nav-btn" onclick="showPage('sothebys')">sotheby's</button></li>
-    <li><a href="/prints">prints</a></li>
     <li><button class="tab-nav-btn" onclick="showPage('collector')">collection</button></li>
+    <li><a href="/prints">prints</a></li>
     <li><a href="/shop">shop</a></li>
     <li><a href="#contact-section">contact</a></li>
   </ul>
