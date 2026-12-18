@@ -23,7 +23,7 @@ const MERCH = [
     colors: {
       'Black': { img: ['zip-1', 'zip-2'], v: [52453785076007, 52453785108775, 52453785141543, 52453785174311, 52453785207079] },
     } },
-  { name: 'photontide crewneck', price: 50, edition: 15, left: 13,
+  { name: 'photontide crewneck', price: 50, edition: 15, left: 12,
     desc: 'A washed crewneck with the lone figure standing at the center of a spiral of light. Heavyweight knit cotton with a worn-in vintage wash, cut boxy and loose with raglan sleeves and ribbed collar and cuffs.',
     fit: { 'length': [62, 64, 66, 68, 70], 'chest': [56, 58, 60, 62, 64], 'sleeve': [74, 76, 78, 80, 82] },
     note: 'heavyweight washed crewneck · raglan sleeves · allow 3–4 weeks for delivery',
