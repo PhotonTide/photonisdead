@@ -23,7 +23,7 @@ const MERCH = [
     colors: {
       'Black': { img: ['zip-1', 'zip-2'], v: [52453785076007, 52453785108775, 52453785141543, 52453785174311, 52453785207079] },
     } },
-  { name: 'photontide crewneck', price: 50, edition: 15, left: 13,
+  { name: 'photontide crewneck', price: 50, edition: 15, left: 12,
     desc: 'A washed crewneck with the lone figure standing at the center of a spiral of light. Heavyweight knit cotton with a worn-in vintage wash, cut boxy and loose with raglan sleeves and ribbed collar and cuffs.',
     fit: { 'length': [62, 64, 66, 68, 70], 'chest': [56, 58, 60, 62, 64], 'sleeve': [74, 76, 78, 80, 82] },
     note: 'heavyweight washed crewneck · raglan sleeves · allow 3–4 weeks for delivery',
@@ -87,6 +87,17 @@ const PRINTS = [
       { w: 8,  h: 10, price: 35, v: 52692155400487 },
       { w: 12, h: 15, price: 60, v: 52692155433255 },
       { w: 16, h: 20, price: 95, v: 52692155466023 } ] },
+  { slug: 'dissociation', name: 'Dissociation', sizes: [
+      { w: 8,  h: 10, price: 35, v: 53385520054567 },
+      { w: 12, h: 15, price: 60, v: 53385520087335 },
+      { w: 16, h: 20, price: 95, v: 53385520120103 } ] },
+  { slug: 'acceptance', name: 'Acceptance', sizes: [
+      { w: 8,  h: 10, price: 35, v: 53385615704359 },
+      { w: 12, h: 15, price: 60, v: 53385615737127 },
+      { w: 16, h: 20, price: 95, v: 53385615769895 } ] },
+  { slug: 'field-of-dreams', name: 'Field of Dreams', sizes: [
+      { w: 9,  h: 12, price: 35, v: 53385653748007 },
+      { w: 12, h: 16, price: 60, v: 53385653780775 } ] },
 ];
 const sizeLabel = s => `${s.w}×${s.h}″`;
 const sizeCm = s => `${Math.round(s.w * 2.54)}×${Math.round(s.h * 2.54)} cm`;
