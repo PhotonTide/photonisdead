@@ -31,7 +31,7 @@ const MERCH = [
       'Black': { img: ['crewneck-1', 'crewneck-2'], v: [52443223228711, 52443223261479, 52443223294247, 52443223327015, 52443223359783] },
       'Gray':  { img: ['crewneck-3', 'crewneck-4'], v: [52443223064871, 52443223097639, 52443223130407, 52443223163175, 52443223195943] },
     } },
-  { name: 'photontide shirt', price: 38, edition: 12, left: 7,
+  { name: 'photontide shirt', price: 38, edition: 12, left: 6,
     desc: 'A snow-washed tee with raw, torn hems and the lone figure standing at the center of a spiral of light. Soft 270 gsm cotton with a faded wash and a loose, drop-shoulder fit, made to look like it has already lived a life.',
     fit: { 'length': [68, 70, 72, 74, 76], 'chest': [57.5, 58, 62, 64, 66], 'shoulder': [56, 57, 59, 60, 62], 'sleeve': [21, 21.5, 22, 22.5, 23] },
     note: 'snow-washed raw-hem cotton tee · loose fit · printed front · allow 3–4 weeks for delivery',
