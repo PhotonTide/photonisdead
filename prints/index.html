@@ -117,6 +117,8 @@ dialog.view{margin:auto;width:min(1240px,95vw);max-height:94vh;padding:0;border:
 dialog.view::backdrop{background:rgba(0,0,0,.86)}
 .view-close{position:sticky;top:0;display:block;margin:0 0 -2.6rem auto;font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.22em;color:var(--pale);background:#060608;border:0;padding:.7rem;cursor:pointer;z-index:2}
 .view-close:hover{color:var(--ghost)}
+.share{display:block;margin-top:1.1rem;padding:.5rem 0;background:none;border:0;cursor:pointer;font-family:'Inconsolata',monospace;font-size:.75rem;letter-spacing:.18em;color:var(--pale);text-align:left;overflow-wrap:anywhere}
+.share:hover,.share:focus-visible{color:var(--ghost)}
 .view-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding:2.4rem;align-items:start}
 .view-sheet{width:fit-content;max-width:100%;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
 .view-sheet img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(94vh - 10rem);background:#111}
@@ -197,6 +199,7 @@ footer a:hover{color:var(--ghost)}
       <p class="price" id="view-price"></p>
       <div class="opts" id="view-opts"></div>
       <button type="button" class="buy" id="view-buy" disabled></button>
+      <button type="button" class="share" id="view-share">copy link to this print</button>
       <section class="scale" aria-labelledby="scale-title">
         <h3 id="scale-title">to scale</h3>
         <svg id="scale-svg" role="img" aria-label="the sizes of this print drawn to scale"></svg>
@@ -306,8 +309,25 @@ function openView(idx){
   $('view-name').textContent = p.name;
   $('view-opts').innerHTML = sizesHTML(p);
   renderView();
-  view.showModal();
+  $('view-share').textContent = SHARE;
+  if (!view.open) view.showModal();
   view.scrollTop = 0;
+  setURL('/prints/' + p.slug);
+}
+// each print has its own address, /prints/<slug>: that page carries the artwork's preview card
+// for shared links and sends people here as /prints#<slug>, which opens the print
+const SHARE = 'copy link to this print';
+function setURL(path){ try { history.replaceState(null, '', path); } catch (e) {} }
+function openFromHash(){
+  let slug = ''; try { slug = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  const i = PRINTS.findIndex(p => p.slug === slug);
+  if (i >= 0) openView(i);
+}
+async function copyLink(b){
+  const url = location.origin + '/prints/' + current.p.slug;
+  try { await navigator.clipboard.writeText(url); b.textContent = 'link copied ✓'; }
+  catch (e) { b.textContent = url.replace(/^https?:\/\//, ''); return; }
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = SHARE; }, 1800);
 }
 function renderView(){
   const { p, state } = current;
@@ -327,14 +347,17 @@ function drawScale(p, sel){
 view.addEventListener('click', e => {
   if (e.target === view) { view.close(); return; }
   const b = e.target.closest('button'); if (!b || !current) return;
+  if (b.id === 'view-share') { copyLink(b); return; }
   if (b.id === 'view-buy') { addFrom(current.p, current.state, b); return; }
   if (b.dataset.i != null) { current.state.i = +b.dataset.i; renderView(); }
 });
 $('view-close').addEventListener('click', () => view.close());
-view.addEventListener('close', () => { if (current) current.render(); });
+view.addEventListener('close', () => { if (current) current.render(); setURL('/prints'); });
+window.addEventListener('hashchange', openFromHash);
 
 // ── the bag (shared with /shop)
 initBag(OPEN);
+openFromHash();
 </script>
 </body>
 </html>
