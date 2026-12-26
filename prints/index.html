@@ -325,8 +325,18 @@ function openFromHash(){
 }
 async function copyLink(b){
   const url = location.origin + '/prints/' + current.p.slug;
-  try { await navigator.clipboard.writeText(url); b.textContent = 'link copied ✓'; }
-  catch (e) { b.textContent = url.replace(/^https?:\/\//, ''); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; }
+  catch (e) {
+    // some in-app browsers refuse the modern way: copy from a hidden field (inside the open dialog, so it can take focus)
+    const t = document.createElement('textarea');
+    t.value = url; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    view.appendChild(t); t.select(); t.setSelectionRange(0, url.length);
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    t.remove(); b.focus({ preventScroll: true });
+  }
+  if (!ok) { b.textContent = url.replace(/^https?:\/\//, ''); return; }
+  b.textContent = 'link copied ✓';
   clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = SHARE; }, 1800);
 }
 function renderView(){
