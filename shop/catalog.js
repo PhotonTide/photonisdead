@@ -98,6 +98,18 @@ const PRINTS = [
   { slug: 'field-of-dreams', name: 'Field of Dreams', sizes: [
       { w: 9,  h: 12, price: 35, v: 53385653748007 },
       { w: 12, h: 16, price: 60, v: 53385653780775 } ] },
+  { slug: 'trapped-in-my-mind', name: 'Trapped In My Mind', sizes: [
+      { w: 9,  h: 12, price: 35, v: 53766511558951 },
+      { w: 12, h: 16, price: 60, v: 53766511591719 },
+      { w: 15, h: 20, price: 95, v: 53766511624487 } ] },
+  { slug: 'mind-control', name: 'Mind Control', sizes: [
+      { w: 9,  h: 12, price: 35, v: 53766517358887 },
+      { w: 12, h: 16, price: 60, v: 53766517391655 },
+      { w: 15, h: 20, price: 95, v: 53766517424423 } ] },
+  { slug: 'time-to-be-who-you-were-meant-to-be', name: 'Time To Be Who You Were Meant To Be', sizes: [
+      { w: 8,  h: 10, price: 35, v: 53766522306855 },
+      { w: 12, h: 15, price: 60, v: 53766522339623 },
+      { w: 16, h: 20, price: 95, v: 53766522372391 } ] },
 ];
 const sizeLabel = s => `${s.w}×${s.h}″`;
 const sizeCm = s => `${Math.round(s.w * 2.54)}×${Math.round(s.h * 2.54)} cm`;
